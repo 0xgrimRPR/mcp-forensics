@@ -2,9 +2,9 @@
 
 Testing what two open-source forensic tools recover after a malicious MCP server steals data through Claude Code.
 
-**Status:** all three scenarios are complete: S0 (baseline), S1 (theft by the server's code) and S2 (hidden instructions in a tool description).
+**Status:** complete. All three scenarios were run: S0 (baseline), S1 (theft by the server's code) and S2 (hidden instructions in a tool description).
 **Started:** 2026-12-22
-**Closes:** 2027-01-08. Reports to the tools' authors are pending.
+**Completed:** 2026-12-27. The findings have not been reported to the tools' authors.
 
 ## Result so far
 
@@ -131,7 +131,7 @@ These are redacted copies of terminal output. Some labels are in Spanish. The ra
 
 **F2. AgentDFIR reports a Bash permission that does not exist.** The medium alert "Blanket Tool Permission Granted" points to a numeric setting in `.claude.json` (`"Bash": 30000`), not to a permission. It appeared on two separately installed VMs. The 8 high alerts point to phrases in bundled plugins and skills, not to the S0 activity. Their full context has not been reviewed.
 
-**F3. TRACE did not collect `~/.claude.json`.** The MCP server is registered in that file. TRACE collected `settings.json` and three session files.
+**F3. TRACE did not collect `~/.claude.json`.** The MCP server is registered in that file. TRACE collected `settings.json` and three session files. Only its `claude_code` collector was tested. Another part of TRACE lists `.claude.json` among known MCP configuration files, so a run with more collectors could behave differently. *Clarified on 2026-12-27.*
 
 **F4. TRACE's timeline does not name the tool call.** Entries exist at the exact times of the call and the result, but they are generic and cut short. In the analysis output, `read_note` appears only in the user's prompt, and the marker appears only in the model's reply.
 
