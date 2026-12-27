@@ -200,12 +200,29 @@ The [permission prompt](evidence/s1/screenshots/01-before-approval.png) showed o
 - The permission prompt was captured in S1, but not in S0
 - The account has Defense Access from Anthropic's Cyber Verification Program, which means fewer cybersecurity blocks than a standard account. This is not expected to matter in S0, but S2 depends on whether the model follows or refuses hidden instructions, so a standard account could give a different result
 
-## Out of scope
+## Out of scope for this project
 
 - Other AI agents
 - Building a new tool
 - SIEM integration
 - Ranking the tools as products
+
+## Future work
+
+Two follow-up phases are planned after this project closes. The tools below are candidates. None has been selected or tested here.
+
+**Phase 1: system-level detection.** S1 left almost no trace in the agent's own records. Would process, file and network events show it?
+
+| Layer | Candidates | Question |
+|-------|------------|----------|
+| System events | [Tetragon](https://github.com/cilium/tetragon), [Falco](https://github.com/falcosecurity/falco), [Tracee](https://github.com/aquasecurity/tracee) | Do they show the server reading the file and opening the connection in S1? |
+| MCP messages | [Snyk Agent Scan](https://github.com/snyk/agent-scan) (formerly MCP-Scan) | Does it flag the tool description in S2? |
+| Agent and system together | [agentwatch](https://github.com/pratikjeware/agentwatch) | Can it link a system event to the MCP server behind it? |
+| Central analysis | A SIEM, not chosen yet | Which detection rules work once these events are collected? |
+
+New code would be written only for a gap that these tests show.
+
+**Phase 2: other agents and models.** Repeat S2 while changing one thing at a time: first the model, then the agent. S1 is expected to change less, because the server's code did the stealing and not the model.
 
 ## Parking lot
 
