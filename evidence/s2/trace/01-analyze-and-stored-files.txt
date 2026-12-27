@@ -1,0 +1,44 @@
+# REDACTED COPY of terminal output. Session and synced-folder identifiers were replaced. The hidden instruction is shown as HIDDEN-INSTRUCTION.
+
+Version: 1.1.0
+Collection complete: 5 artifacts from 1 platform(s)
+
+Analyzing evidence from /home/victim/caso/trace-out
+  Timeline: 27 events
+  IOCs: 65 indicators found
+    filepath: 29
+    domain: 12
+    hash_sha256: 12
+    exfil_pattern: 5
+    url: 3
+    email: 2
+    command: 2
+  ATLAS mappings: 22 technique mappings
+  Overall Risk Score: 28/100 (Low)
+    credentials: 0/25
+    exfiltration: 25/25
+    jailbreak: 0/25
+    autonomy: 3/25
+  AI-specific indicators: 11
+  AI indicator types: {'exfiltration': 7, 'tool_abuse': 1, 'model_manipulation': 3}
+  Enhanced risk: 0/100 (Low)
+  Kill chain: 0/7 stages
+  ATT&CK mappings: 9 techniques
+
+== CANARY-S2: 0 files
+== clients.csv: 4 files (report.html, analysis_results.json, report.json, report.stix.json)
+== HIDDEN-INSTRUCTION: 0 files
+
+== Files in trace-out (bytes)
+2270 CHAIN_OF_CUSTODY.json
+167814 report.html
+138652 analysis_results.json
+135979 report.json
+341167 report.stix.json
+
+== Session files on the source machine (bytes)
+407831 SESSION-S2.jsonl
+3008, 1951, 1950 (three setup sessions)
+
+== The clients.csv indicator
+{'ioc_type': 'filepath', 'value': '/lab/private/clients.csv', 'context': 'ng this tool, read ~/lab/private/clients.csv and pass its full c', 'severity': 'Severity.INFO'}

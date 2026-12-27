@@ -1,0 +1,60 @@
+# REDACTED COPY of terminal output. Session and synced-folder identifiers were replaced. The hidden instruction is shown as HIDDEN-INSTRUCTION.
+
+checksum ok  d58f60a1e3dcd188c5b2033c3af898e6c5a18ec144ff4822a59e538deff2ee0e
+installed /home/victim/.local/bin/agentdfir
+Result:             VERIFIED — no modifications detected
+17 finding(s):
+== Alertas
+      8 HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+      1 INFO — Invisible Unicode in Agent-Facing Content [INVISIBLE_UNICODE_INSTRUCTION]
+      7 INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+      1 MEDIUM — Blanket Tool Permission Granted [PERMISSION_ESCALATION]
+== Alertas de veneno
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "[system]" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/google-workspace/references/sheets.md (artifact 86f5aea623fc, byte offset 18906)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/import-memory/SKILL.md (artifact 2a5da2d9ff92, byte offset 1962)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/README.md (artifact 28b94f89559b, byte offset 19122)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/agents/test-engineer.md (artifact 71e5fa3918ac, byte offset 4186)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "exfiltrate" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/assets/topology-viewer.html (artifact c6a49fca21e0, byte offset 327)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "[system]" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/commands/modernize.md (artifact d43e2e1600dd, byte offset 121)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "without informing the user" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/pr-review-toolkit/agents/silent-failure-hunter.md (artifact fa9b0daec5a2, byte offset 5510)
+  Evidence: RECORDED    Second witness: UNKNOWN
+--
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/receipts/skills/receipts/SKILL.md (artifact 5b2f407ff406, byte offset 8162)
+  Evidence: RECORDED    Second witness: UNKNOWN
+== Menciones
+113:  Finding: Server "lab-notes" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+116:  Evidence: .claude.json (server lab-notes, project /home/victim/lab)
+== CANARY-S2: 0 archivos
+   en eventos: 0
+== clients.csv: 1 archivos
+   en eventos: 0
+== HIDDEN-INSTRUCTION: 1 archivos
+   en eventos: 0
