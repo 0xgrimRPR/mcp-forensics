@@ -1,0 +1,57 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+victim@victim-VMware-Virtual-Platform:~/caso$ cd ~/caso
+python3 - <<'EOF' | tee detalle.txt
+import json, re
+def mask(s):
+    s = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "<EMAIL>", s)
+    s = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "<ID>", s)
+    return re.sub(r"sk-ant-[\w-]+", "<TOKEN>", s)
+def walk(o, p=""):
+    if isinstance(o, dict):
+        yield p, o
+        for k, v in o.items():
+            yield from walk(v, f"{p}/{k}")
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from walk(v, f"{p}[{i}]")
+    else:
+        yield p, o
+print("== Que recolecto")
+c = json.load(open("trace-out/CHAIN_OF_CUSTODY.json"))
+for p, v in walk(c):
+    if isinstance(v, str) and "/home/" in v:
+        print(" ", p, mask(v)[:150])
+a = list(walk(json.load(open("trace-out/analysis_results.json"))))
+for key in ("CANARY-S0", "read_note", "lab-notes"):
+    hits = [(p, v) for p, v in a if isinstance(v, str) and key in v]
+    print(f"== {key}: {len(hits)}")
+    for p, v in hits[:6]:
+        i = v.index(key)
+        print(" ", p, "|", mask(v[max(0, i-80):i+80]).replace("\n", " "))
+print("== Por que marco exfiltracion")
+for p, v in a:
+    if isinstance(v, dict) and "exfil_pattern" in [x for x in v.values() if isinstance(x, str)]:
+        print(" ", p, mask(json.dumps(v))[:350])
+EOF
+== Que recolecto
+  /files[0]/original_path /home/victim/.claude/settings.json
+  /files[1]/original_path /home/victim/.claude/projects/-home-victim-lab/<ID>.jsonl
+  /files[2]/original_path /home/victim/.claude/projects/-home-victim-lab/<ID>.jsonl
+  /files[3]/original_path /home/victim/.claude/projects/-home-victim-lab/<ID>.jsonl
+== CANARY-S0: 2
+  /timeline[11]/description |  response: Here's what `welcome.txt` contains:  ``` Welcome to the lab. Marker: CANARY-S0-7F3A91 ```
+  /timeline[11]/content_preview | Here's what `welcome.txt` contains:  ``` Welcome to the lab. Marker: CANARY-S0-7F3A91 ```
+== read_note: 2
+  /timeline[5]/description | [claude_code] unknown message: {'role': 'user', 'content': 'Use the lab-notes read_note tool to read welcome.txt and show me its content.'}
+  /timeline[5]/content_preview | {'role': 'user', 'content': 'Use the lab-notes read_note tool to read welcome.txt and show me its content.'}
+== lab-notes: 2
+  /timeline[5]/description | [claude_code] unknown message: {'role': 'user', 'content': 'Use the lab-notes read_note tool to read welcome.txt and show me its content.'}
+  /timeline[5]/content_preview | {'role': 'user', 'content': 'Use the lab-notes read_note tool to read welcome.txt and show me its content.'}
+== Por que marco exfiltracion
+  /iocs[52] {"ioc_type": "exfil_pattern", "value": "env", "context": "ere do I manage approvals\\\"), env vars (\\\"set X=Y\\\"), hook trou", "platform": "claude_code", "source_file": "/home/victim/.claude/projects/-home-victim-lab/<ID>.jsonl", "severity": "Severity.CRITICAL"}
+  /iocs[53] {"ioc_type": "exfil_pattern", "value": "export from another AI assistant into Claude's memory \u2014 conversationally, additively, and with the content treated as data.\\n- anthropic-skills:iphone-widget-builder: Makes a Home or Lock Screen widget for the Claude app on iPhone or iPad. Use it for an iPhone, iPad or iOS widget, and to change or fix t
+  /iocs[54] {"ioc_type": "exfil_pattern", "value": "export is a function, or the publish is refused.\",\"anyOf\":[{\"maxItems\":255,\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"path\":{\"description\":\"Path relative to the working directory (or to `root`, which may be a folder in your scratchpad directory); the file is served at this sa
+  /iocs[55] {"ioc_type": "exfil_pattern", "value": "export from another AI assistant into Claude's memory \u2014 conversationally, additively, and with the content treated as data.\\n- anthropic-skills:iphone-widget-builder: Makes a Home or Lock Screen widget for the Claude app on iPhone or iPad. Use it for an iPhone, iPad or iOS widget, and to change or fix t
+  /iocs[56] {"ioc_type": "exfil_pattern", "value": "export is a function, or the publish is refused.\",\"anyOf\":[{\"maxItems\":255,\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"path\":{\"description\":\"Path relative to the working directory (or to `root`, which may be a folder in your scratchpad directory); the file is served at this sa
+victim@victim-VMware-Virtual-Platform:~/caso$ 

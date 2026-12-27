@@ -1,0 +1,92 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+victim@victim-VMware-Virtual-Platform:~$ mkdir -p ~/caso && cd ~/caso
+python3 -m venv ~/trace-venv
+~/trace-venv/bin/pip install ionsec-trace
+~/trace-venv/bin/pip show ionsec-trace | head -3
+Collecting ionsec-trace
+  Downloading ionsec_trace-1.1.0-py3-none-any.whl.metadata (22 kB)
+Collecting click>=8.1 (from ionsec-trace)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting jinja2>=3.1 (from ionsec-trace)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting pyyaml>=6.0 (from ionsec-trace)
+  Downloading pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting rich>=13.0 (from ionsec-trace)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting zstandard>=0.22 (from ionsec-trace)
+  Downloading zstandard-0.26.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.1 kB)
+Collecting MarkupSafe>=2.0 (from jinja2>=3.1->ionsec-trace)
+  Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.0->ionsec-trace)
+  Downloading markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.0->ionsec-trace)
+  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.0->ionsec-trace)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading ionsec_trace-1.1.0-py3-none-any.whl (290 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Downloading pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (820 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 8.4 MB/s eta 0:00:00
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 10.6 MB/s eta 0:00:00
+Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading zstandard-0.26.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (5.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 12.0 MB/s eta 0:00:00
+Installing collected packages: zstandard, pyyaml, pygments, mdurl, MarkupSafe, click, markdown-it-py, jinja2, rich, ionsec-trace
+Successfully installed MarkupSafe-3.0.4 click-8.5.1 ionsec-trace-1.1.0 jinja2-3.1.6 markdown-it-py-4.4.0 mdurl-0.1.2 pygments-2.21.1 pyyaml-6.0.5 rich-15.0.0 zstandard-0.26.0
+Name: ionsec-trace
+Version: 1.1.0
+Summary: TRACE — Tool for Reconnaissance of AI & Compute Evidence
+victim@victim-VMware-Virtual-Platform:~/caso$ ~/trace-venv/bin/trace discover 2>&1 | tee discover.txt
+~/trace-venv/bin/trace collect --help | tee help.txt
+
+### ####### #     #  #####  #######  #####
+ #  #     # ##    # #     # #       #     #
+ #  #     # # #   # #       #       #
+ #  #     # #  #  #  #####  #####   #
+ #  #     # #   # #       # #       #
+ #  #     # #    ## #     # #       #     #
+### ####### #     #  #####  #######  #####
+
+TRACE — Tool for Reconnaissance of AI & Compute Evidence
+github.com/ionsec/trace
+v1.1.0 · AGPL-3.0-or-later · Leave no model untraced.
+USE AT YOUR OWN RISK — provided AS IS, without warranty.
+
+Discovered 4 AI platform(s):
+  • claude_code (devtool)
+  • shadow_ai (agent)
+  • network_ai (cloud)
+  • code_scanner (devtool)
+
+### ####### #     #  #####  #######  #####
+ #  #     # ##    # #     # #       #     #
+ #  #     # # #   # #       #       #
+ #  #     # #  #  #  #####  #####   #
+ #  #     # #   # #       # #       #
+ #  #     # #    ## #     # #       #     #
+### ####### #     #  #####  #######  #####
+
+TRACE — Tool for Reconnaissance of AI & Compute Evidence
+github.com/ionsec/trace
+v1.1.0 · AGPL-3.0-or-later · Leave no model untraced.
+USE AT YOUR OWN RISK — provided AS IS, without warranty.
+
+Usage: trace collect [OPTIONS]
+
+  Collect AI forensic evidence from this system.
+
+Options:
+  -o, --output TEXT               Output directory for evidence  [required]
+  -p, --platforms TEXT            Comma-separated platform list (empty=all)
+  --hash / --no-hash              SHA-256 hash collected files
+  --chain-of-custody / --no-chain-of-custody
+                                  Generate chain of custody manifest
+  --deep                          Deep collection including session history
+  --help                          Show this message and exit.
+victim@victim-VMware-Virtual-Platform:~/caso$ 

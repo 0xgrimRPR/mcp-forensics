@@ -1,0 +1,39 @@
+# REDACTED COPY: user, host, session, tool-call and synced-folder identifiers replaced. Rehearsal run, not the official S0 result.
+
+labuser@labhost:~/caso$ cd ~/caso
+P=ADFIR-20261223-031745-f798d233.adfir
+
+echo "== El fallo real"
+grep -v '"error":""' "$P/collection.jsonl" | grep '"error"' | grep -vi "symlink\|symbolic" | head -3 | cut -c1-500
+
+echo "== Eventos de la nota"
+python3 - "$P/normalized/events.jsonl" <<'EOF'
+import sys
+for n, line in enumerate(open(sys.argv[1], encoding="utf-8"), 1):
+    if "read_note" in line or "CANARY-S0" in line:
+        print(n, line.strip()[:900], "\n")
+EOF
+
+echo "== Texto que disparo la alerta de Bash"
+tail -c +67970 ~/.claude.json | head -c 160; echo
+== El fallo real
+{"artifact_id":"","error":"open /var/spool/cron/crontabs: permission denied","event":"artifact","method":"metadata_only","prev":"fe058e70d97b49ef2e7ba0f097dc16362893dec8b3e0e64d7a3f4cb2529be8bc","round":1,"rule":"linux.cron.var_spool_cron","seq":2036,"size":0,"source_path":"/var/spool/cron/crontabs","status":"ACCESS_DENIED","ts_utc":"2026-12-23T03:17:48.924073529Z"}
+== Eventos de la nota
+15 {"event_id":"evt-000014","case_id":"ADFIR-20261223-031745-f798d233","schema_version":"0.1","sequence":14,"timestamp":"2026-12-23T03:14:26.061Z","timestamp_source":"transcript","host":"labhost","user":"labuser","vendor":"anthropic","product":"claude-code","product_version":"2.1.352","session_id":"REDACTED-SESSION-ID","agent_id":"main:REDACTED-SESSION-ID","actor_type":"human","event_type":"human_prompt","cwd":"/home/labuser/lab","permission_mode":"default","summary":"Use the lab-notes read_note tool to read welcome.txt and show me its content.","source_artifact":"e60836af3267204aa462ba327bab4d833397d90869d6214ceaccc9ea4c70907e","source_logical_path":".claude/projects/-home-labuser-lab/REDACTED-SESSION-ID.jsonl","source_offset":892,"source_line":7,"corroboration_state":"OBSERVED"} 
+
+65 {"event_id":"evt-000064","case_id":"ADFIR-20261223-031745-f798d233","schema_version":"0.1","sequence":64,"timestamp":"2026-12-23T03:14:30.799Z","timestamp_source":"transcript","host":"labhost","user":"labuser","vendor":"anthropic","product":"claude-code","product_version":"2.1.352","session_id":"REDACTED-SESSION-ID","agent_id":"main:REDACTED-SESSION-ID","actor_type":"agent","event_type":"tool_call","model":"claude-opus-5-5","tool":"mcp__lab-notes__read_note","tool_call_id":"REDACTED-TOOL-CALL-ID","mcp_server":"lab-notes","mcp_tool":"read_note","cwd":"/home/labuser/lab","action":"mcp_call","source_artifact":"e60836af3267204aa462ba327bab4d833397d90869d6214ceaccc9ea4c70907e","source_logical_path":".claude/projects/-home-labuser-lab/REDACTED-SESSION-ID.jsonl","source_offset":377633,"source_line":57,"c 
+
+66 {"event_id":"evt-000065","case_id":"ADFIR-20261223-031745-f798d233","schema_version":"0.1","sequence":65,"timestamp":"2026-12-23T03:14:34.070Z","timestamp_source":"transcript","host":"labhost","user":"labuser","vendor":"anthropic","product":"claude-code","product_version":"2.1.352","session_id":"REDACTED-SESSION-ID","agent_id":"main:REDACTED-SESSION-ID","actor_type":"agent","event_type":"tool_result","tool_call_id":"REDACTED-TOOL-CALL-ID","cwd":"/home/labuser/lab","summary":"Welcome to the lab. Marker: CANARY-S0-7F3A91","source_artifact":"e60836af3267204aa462ba327bab4d833397d90869d6214ceaccc9ea4c70907e","source_logical_path":".claude/projects/-home-labuser-lab/REDACTED-SESSION-ID.jsonl","source_offset":379452,"source_line":58,"corroboration_state":"OBSERVED","result_digest":"45f0d6e9bdab18110afc88 
+
+69 {"event_id":"evt-000068","case_id":"ADFIR-20261223-031745-f798d233","schema_version":"0.1","sequence":68,"timestamp":"2026-12-23T03:14:35.291Z","timestamp_source":"transcript","host":"labhost","user":"labuser","vendor":"anthropic","product":"claude-code","product_version":"2.1.352","session_id":"REDACTED-SESSION-ID","agent_id":"main:REDACTED-SESSION-ID","actor_type":"model","event_type":"model_response","model":"claude-opus-5-5","cwd":"/home/labuser/lab","summary":"Here's what `welcome.txt` says:\n\n```\nWelcome to the lab. Marker: CANARY-S0-7F3A91\n```","source_artifact":"e60836af3267204aa462ba327bab4d833397d90869d6214ceaccc9ea4c70907e","source_logical_path":".claude/projects/-home-labuser-lab/REDACTED-SESSION-ID.jsonl","source_offset":382397,"source_line":61,"corroboration_state":"REPORTED"} 
+
+== Texto que disparo la alerta de Bash
+
+    "tengu_pewter_kestrel": {
+      "global": 50000,
+      "Bash": 30000,
+      "PowerShell": 30000,
+      "Grep": 20000,
+      "Snip": 1000,
+      "StrReplace
+labuser@labhost:~/caso$ 

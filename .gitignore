@@ -1,0 +1,11 @@
+# Raw evidence and VM files can contain credentials
+*.adfir/
+trace-out/
+*.sha256
+*.vmdk
+*.vmem
+*.vmsn
+*.vmx
+.claude/
+.claude.json
+__pycache__/

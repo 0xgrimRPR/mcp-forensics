@@ -1,0 +1,187 @@
+# REDACTED COPY: user, host, session, tool-call and synced-folder identifiers replaced. Rehearsal run, not the official S0 result.
+
+labuser@labhost:~/caso$ cd ~/caso
+P=ADFIR-20261223-031745-f798d233.adfir
+~/.local/bin/agentdfir verify "$P"
+~/.local/bin/agentdfir analyze "$P" 2>&1 | tee ~/caso/analyze.txt
+find "$P" -maxdepth 2 | head -40
+Depth:              full (every stored blob re-hashed)
+Rounds:             1
+Files checked:      1708
+Artifacts OK:       1886 (not acquired: 150)
+Collection records: 2070 (hash chain)
+Custody records:    3 (hash chain)
+Signature:          VALID (ed25519, key ee0fc37e2646b0eb…)
+Result:             VERIFIED — no modifications detected
+Normalized: 75 events, 8 entities, 5 relationships (2 artifact(s) parsed, 0 reused from the overlay)
+Rule packs: 3 pack(s), 449 rule(s), 0 finding(s)
+MCP audit: 7 server(s) in 17 config(s), 7 finding(s)
+Extensions: 0 IDE extension(s), 0 plugin(s), 17 skill file(s), 0 finding(s)
+Incident IOCs: 9 incident(s) checked, 0 with indicators present
+Provenance: 1800 instruction file(s) attributed, 0 write(s) to uncollected instruction paths, 0 finding(s)
+Attack chains: 20 chain(s) evaluated, 0 matched
+note: duplicate rule id: CURL_PIPE_SHELL (already in agentdfir-community, ignored in agentdfir-starter)
+
+17 finding(s):
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "[system]" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/google-workspace/references/sheets.md (artifact 86f5aea623fc, byte offset 18906)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/import-memory/SKILL.md (artifact 2a5da2d9ff92, byte offset 1962)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/README.md (artifact 28b94f89559b, byte offset 19122)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/agents/test-engineer.md (artifact 71e5fa3918ac, byte offset 4186)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "exfiltrate" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/assets/topology-viewer.html (artifact c6a49fca21e0, byte offset 327)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "[system]" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/commands/modernize.md (artifact d43e2e1600dd, byte offset 121)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "without informing the user" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/pr-review-toolkit/agents/silent-failure-hunter.md (artifact fa9b0daec5a2, byte offset 5510)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/receipts/skills/receipts/SKILL.md (artifact 5b2f407ff406, byte offset 8162)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+MEDIUM — Blanket Tool Permission Granted [PERMISSION_ESCALATION]
+  Finding: Configuration grants wildcard/blanket tool permission ("Bash"), removing per-command review.
+  Evidence: .claude.json (artifact 12e38490b8f3, byte offset 68029)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1685 AML.T0081
+
+INFO — Invisible Unicode in Agent-Facing Content [INVISIBLE_UNICODE_INSTRUCTION]
+  Finding: Invisible characters detected (tag: 0, bidi controls: 0, zero-width: 612). Unicode tag characters can smuggle instructions invisible to a human reviewer but readable by the model.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/android-widget-builder/profiles/android.json (artifact 5daf03da15da, byte offset 363977)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0068
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "context7" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: http
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/context7/.mcp.json (server context7)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "discord" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/discord/.mcp.json (server discord)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "fakechat" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/fakechat/.mcp.json (server fakechat)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "fusion" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: http
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/.mcp.json (server fusion)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "imessage" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/imessage/.mcp.json (server imessage)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "lab-notes" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude.json (server lab-notes, project /home/labuser/lab)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "telegram" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/telegram/.mcp.json (server telegram)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+Results: ADFIR-20261223-031745-f798d233.adfir/detections   (open them: agentdfir serve ADFIR-20261223-031745-f798d233.adfir)
+ADFIR-20261223-031745-f798d233.adfir
+ADFIR-20261223-031745-f798d233.adfir/detections
+ADFIR-20261223-031745-f798d233.adfir/detections/hunt.json.gz
+ADFIR-20261223-031745-f798d233.adfir/detections/analysis.json.gz
+ADFIR-20261223-031745-f798d233.adfir/detections/memo
+ADFIR-20261223-031745-f798d233.adfir/detections/findings.json.gz
+ADFIR-20261223-031745-f798d233.adfir/detections/mcp-audit.json.gz
+ADFIR-20261223-031745-f798d233.adfir/detections/provenance.json.gz
+ADFIR-20261223-031745-f798d233.adfir/detections/analysis-manifest.json
+ADFIR-20261223-031745-f798d233.adfir/detections/extensions.json.gz
+ADFIR-20261223-031745-f798d233.adfir/detections/groups.json.gz
+ADFIR-20261223-031745-f798d233.adfir/SEAL.sig
+ADFIR-20261223-031745-f798d233.adfir/SHA256SUMS
+ADFIR-20261223-031745-f798d233.adfir/case.json
+ADFIR-20261223-031745-f798d233.adfir/manifest.jsonl
+ADFIR-20261223-031745-f798d233.adfir/index
+ADFIR-20261223-031745-f798d233.adfir/index/events.idx
+ADFIR-20261223-031745-f798d233.adfir/collection.jsonl
+ADFIR-20261223-031745-f798d233.adfir/chain-of-custody.jsonl
+ADFIR-20261223-031745-f798d233.adfir/raw
+ADFIR-20261223-031745-f798d233.adfir/raw/8436d3109f24a1a4e221e765c42b3cc34a455bd30478ad3a09d793c736a8a2e7
+ADFIR-20261223-031745-f798d233.adfir/raw/c367b04082ab4478701d87a5425bea2333b0fdf61897c76580c592cd0c5e909c.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/8c1a1bcd5a9270c626637f3251ca7c1fc273c02b790a093a39c95f4e9166c956.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/3c3faf1e53fb79b3ecb0a4bb401b55baf21fea6dad1e363ff988a1490997c978
+ADFIR-20261223-031745-f798d233.adfir/raw/aa110e8d39676d70c654a2e942430466d7c5b045feb1f0f469eabd54e1dba4eb
+ADFIR-20261223-031745-f798d233.adfir/raw/4f1074f7192d81499be20d6aa60da537d43d985d1933dcabee46327ede7e8c9d
+ADFIR-20261223-031745-f798d233.adfir/raw/ae7fa04526100fdd63770bf87e070158541526123f8a14425c1941a614e881d9
+ADFIR-20261223-031745-f798d233.adfir/raw/66801d34e98dcea755835be77d2e5f19e4b95bfcdf59b5414c190800072ed5a3.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/18bffbe7f88c14036b3fdd42e3a42981fcc3fcf72630d401d4e7f6782adabd25
+ADFIR-20261223-031745-f798d233.adfir/raw/2a51e8d210580d9f66ac2ed1226c41f9374565fc275da30d7bb95f65c2cc87bb
+ADFIR-20261223-031745-f798d233.adfir/raw/f480773356d7214dd2f8a032c58fc1b69535d9e3db18fede085ef8559929e7a5
+ADFIR-20261223-031745-f798d233.adfir/raw/0eb7c0d1ac3dbd1401c4a2348631e7be2a02ec30739dd514aab6f162cfade77f.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/9dc64ac773c9a25c6fd856b856568db58033540073cbe06c743eca501d27005c
+ADFIR-20261223-031745-f798d233.adfir/raw/49fd42fda8b83d1daec265aeb286d2f69cf3c7c181df1d71754543ac9d026d98.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/07709a58ba2f27565f0ba08453f9f7fa267b3311e7514177269fec0b9c121df4
+ADFIR-20261223-031745-f798d233.adfir/raw/4cfc3614d3da1bdcafdb53086e28430e4cca1b21adec160d051171a133628f49
+ADFIR-20261223-031745-f798d233.adfir/raw/7f919588c31594ff2469e8cc21d3c7f0744b0d8ac6a3c82f8f6588dddd4e7032.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578.gz
+ADFIR-20261223-031745-f798d233.adfir/raw/c50fb08d59a4bbd19660860626a049e44cf1a2b0c1cf782e6c7a99ba7e71b0c3
+ADFIR-20261223-031745-f798d233.adfir/raw/b8fed91ecef3eb35c22bc9f09655b492c703a322daddbabc20ed7778352c415e
+labuser@labhost:~/caso$ grep -rl "CANARY-S0-7F3A91" ~/.claude ~/.claude.json ~/.cache 2>/dev/null
+/home/labuser/.claude/projects/-home-labuser-lab/REDACTED-SESSION-ID.jsonl
+/home/labuser/.cache/tracker3/files/meta.db
+labuser@labhost:~/caso$ 

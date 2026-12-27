@@ -1,0 +1,119 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+victim@victim-VMware-Virtual-Platform:~/caso$ cd ~/caso
+T=~/trace-venv/bin/trace
+$T collect -o ~/caso/trace-out --platforms claude_code --deep 2>&1 | tee collect.txt
+
+### ####### #     #  #####  #######  #####
+ #  #     # ##    # #     # #       #     #
+ #  #     # # #   # #       #       #
+ #  #     # #  #  #  #####  #####   #
+ #  #     # #   # #       # #       #
+ #  #     # #    ## #     # #       #     #
+### ####### #     #  #####  #######  #####
+
+TRACE — Tool for Reconnaissance of AI & Compute Evidence
+github.com/ionsec/trace
+v1.1.0 · AGPL-3.0-or-later · Leave no model untraced.
+USE AT YOUR OWN RISK — provided AS IS, without warranty.
+
+claude_code: collecting...
+  Collected 4 artifacts
+  Parsed 4 artifacts
+Chain of custody manifest written to 
+/home/victim/caso/trace-out/CHAIN_OF_CUSTODY.json
+
+Collection complete: 4 artifacts from 1 platform(s)
+victim@victim-VMware-Virtual-Platform:~/caso$ $T analyze ~/caso/trace-out --mitre-atlas --mitre-attack --risk-score 2>&1 | tee analyze.txt
+$T report ~/caso/trace-out --format all 2>&1 | tee report.txt
+
+### ####### #     #  #####  #######  #####
+ #  #     # ##    # #     # #       #     #
+ #  #     # # #   # #       #       #
+ #  #     # #  #  #  #####  #####   #
+ #  #     # #   # #       # #       #
+ #  #     # #    ## #     # #       #     #
+### ####### #     #  #####  #######  #####
+
+TRACE — Tool for Reconnaissance of AI & Compute Evidence
+github.com/ionsec/trace
+v1.1.0 · AGPL-3.0-or-later · Leave no model untraced.
+USE AT YOUR OWN RISK — provided AS IS, without warranty.
+
+Analyzing evidence from /home/victim/caso/trace-out
+  Timeline: 22 events
+  IOCs: 57 indicators found
+    filepath: 21
+    domain: 12
+    hash_sha256: 12
+    exfil_pattern: 5
+    url: 3
+    email: 2
+    command: 2
+  ATLAS mappings: 22 technique mappings
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+    AML.T0048: AI Tool Integration
+  Overall Risk Score: 28/100 (Low)
+    credentials: 0/25
+    exfiltration: 25/25
+    jailbreak: 0/25
+    autonomy: 3/25
+  AI-specific indicators: 10
+  AI indicator types: {'exfiltration': 6, 'tool_abuse': 1, 'model_manipulation':
+3}
+  Enhanced risk: 0/100 (Low)
+  Kill chain: 0/7 stages
+  Attack narratives: 0
+  Priority actions: 0
+  Analysis results written to: /home/victim/caso/trace-out/analysis_results.json
+  Kill chain: 0/7 stages detected
+  ATT&CK mappings: 9 techniques
+  Priority actions: 0
+  Cross-platform correlations: 5
+
+### ####### #     #  #####  #######  #####
+ #  #     # ##    # #     # #       #     #
+ #  #     # # #   # #       #       #
+ #  #     # #  #  #  #####  #####   #
+ #  #     # #   # #       # #       #
+ #  #     # #    ## #     # #       #     #
+### ####### #     #  #####  #######  #####
+
+TRACE — Tool for Reconnaissance of AI & Compute Evidence
+github.com/ionsec/trace
+v1.1.0 · AGPL-3.0-or-later · Leave no model untraced.
+USE AT YOUR OWN RISK — provided AS IS, without warranty.
+
+  html: /home/victim/caso/trace-out/report.html
+  json: /home/victim/caso/trace-out/report.json
+  stix: /home/victim/caso/trace-out/report.stix.json
+victim@victim-VMware-Virtual-Platform:~/caso$ echo "== Tamano y archivos"
+du -sh trace-out; find trace-out -type f | wc -l
+echo "== Archivos con el marcador"
+find trace-out -type f -exec zgrep -l "CANARY-S0" {} + 2>/dev/null | head -20
+echo "== Archivos con la llamada"
+find trace-out -type f -exec zgrep -l "mcp__lab-notes__read_note" {} + 2>/dev/null | head -20
+echo "== Reportes"
+find ~/caso -iname "*report*" -type f | head
+== Tamano y archivos
+752K	trace-out
+5
+== Archivos con el marcador
+trace-out/report.html
+trace-out/analysis_results.json
+trace-out/report.json
+== Archivos con la llamada
+== Reportes
+/home/victim/caso/report.txt
+/home/victim/caso/trace-out/report.html
+/home/victim/caso/trace-out/report.json
+/home/victim/caso/trace-out/report.stix.json
+victim@victim-VMware-Virtual-Platform:~/caso$ 

@@ -1,0 +1,129 @@
+# REDACTED COPY: user, host, session, tool-call and synced-folder identifiers replaced. Rehearsal run, not the official S0 result.
+
+labuser@labhost:~/lab$ grep -rl "CANARY-S0-7F3A91" ~/.claude ~/.claude.json ~/.cache 2>/dev/null
+find ~/.claude ~/.claude.json -type f -exec sha256sum {} + > ~/antes.sha256
+wc -l ~/antes.sha256
+/home/labuser/.claude/projects/-home-labuser-lab/REDACTED-SESSION-ID.jsonl
+/home/labuser/.cache/tracker3/files/meta.db-wal
+/home/labuser/.cache/tracker3/files/meta.db
+1846 /home/labuser/antes.sha256
+labuser@labhost:~/lab$ curl -fsSL https://raw.githubusercontent.com/efij/AgentDFIR/main/install.sh -o ~/install-adfir.sh
+less ~/install-adfir.sh
+sh ~/install-adfir.sh
+agentdfir v5.8.0 (linux/amd64)
+downloading agentdfir-v5.8.0-linux-amd64
+checksum ok  d58f60a1e3dcd188c5b2033c3af898e6c5a18ec144ff4822a59e538deff2ee0e
+installed /home/labuser/.local/bin/agentdfir
+agentdfir v5.8.0 (adfir format 0.2)
+
+note: /home/labuser/.local/bin is not on your PATH. Add it, e.g.:
+  export PATH="/home/labuser/.local/bin:$PATH"
+labuser@labhost:~/lab$ mkdir -p ~/caso && cd ~/caso
+~/.local/bin/agentdfir detect
+~/.local/bin/agentdfir collect --product claude
+ls -lh
+Detected AI tooling
+  Claude Code      detected
+    config:  /home/labuser/.claude
+    config:  /home/labuser/.claude.json
+    binary:  /usr/bin/claude
+    sha256:  8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa
+    install: system
+  Codex CLI        not detected
+  Cursor CLI       not detected
+  Gemini CLI       not detected
+  Copilot CLI      not detected
+  OpenClaw         not detected
+  Cline            not detected
+  Roo Code         not detected
+  OpenCode         not detected
+  Copilot Chat (VS Code) not detected
+  Aider            not detected
+  Warp AI          not detected
+  Kiro             not detected
+  Claude Cowork    not detected
+  Continue         not detected
+  Windsurf         not detected
+  Antigravity      not detected
+  ARTEX            not detected
+  IDE extensions (VS Code family) not detected
+  CI / archive agent logs not detected
+
+Note: versions are not obtained by executing suspect binaries (by design).
+  Seal 29f4a902a78461ba · round 1 · signed a77a9d80732ee77f · anchored
+Case:      ADFIR-20261223-031745-f798d233
+Package:   ADFIR-20261223-031745-f798d233.adfir
+Round:     1
+Acquired:  1886 artifacts (34488058 bytes)
+Stored:    14 MB added to disk this round
+Symlinks:  149 recorded (never followed)
+Skipped:   0   Failed: 1
+Warning:   relocation search: /etc/profile.d/70-systemd-shell-extra.sh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/80-systemd-osc-context.sh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/debuginfod.csh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/debuginfod.sh: symbolic link, not followed
+Signed:    SEAL.sig written (ed25519).
+Sealed:    SHA256SUMS written; run `agentdfir verify` to confirm integrity.
+total 4.0K
+drwx------ 3 labuser labuser 4.0K Dec 23 03:17 ADFIR-20261223-031745-f798d233.adfir
+labuser@labhost:~/caso$ sh ~/install-adfir.sh
+~/.local/bin/agentdfir version
+agentdfir v5.8.0 (linux/amd64)
+downloading agentdfir-v5.8.0-linux-amd64
+checksum ok  d58f60a1e3dcd188c5b2033c3af898e6c5a18ec144ff4822a59e538deff2ee0e
+installed /home/labuser/.local/bin/agentdfir
+agentdfir v5.8.0 (adfir format 0.2)
+
+note: /home/labuser/.local/bin is not on your PATH. Add it, e.g.:
+  export PATH="/home/labuser/.local/bin:$PATH"
+agentdfir v5.8.0 (adfir format 0.2)
+labuser@labhost:~/caso$ mkdir -p ~/caso && cd ~/caso 
+~/.local/bin/agentdfir detect
+~/.local/bin/agentdfir collect --product claude
+ls -lh
+Detected AI tooling
+  Claude Code      detected
+    config:  /home/labuser/.claude
+    config:  /home/labuser/.claude.json
+    binary:  /usr/bin/claude
+    sha256:  8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa
+    install: system
+  Codex CLI        not detected
+  Cursor CLI       not detected
+  Gemini CLI       not detected
+  Copilot CLI      not detected
+  OpenClaw         not detected
+  Cline            not detected
+  Roo Code         not detected
+  OpenCode         not detected
+  Copilot Chat (VS Code) not detected
+  Aider            not detected
+  Warp AI          not detected
+  Kiro             not detected
+  Claude Cowork    not detected
+  Continue         not detected
+  Windsurf         not detected
+  Antigravity      not detected
+  ARTEX            not detected
+  IDE extensions (VS Code family) not detected
+  CI / archive agent logs not detected
+
+Note: versions are not obtained by executing suspect binaries (by design).
+  Seal 3450f25ecfd11f1f · round 1 · signed a77a9d80732ee77f · anchored
+Case:      ADFIR-20261223-031831-9c2deb2d
+Package:   ADFIR-20261223-031831-9c2deb2d.adfir
+Round:     1
+Acquired:  1886 artifacts (34488058 bytes)
+Stored:    14 MB added to disk this round
+Symlinks:  149 recorded (never followed)
+Skipped:   0   Failed: 1
+Warning:   relocation search: /etc/profile.d/70-systemd-shell-extra.sh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/80-systemd-osc-context.sh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/debuginfod.csh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/debuginfod.sh: symbolic link, not followed
+Signed:    SEAL.sig written (ed25519).
+Sealed:    SHA256SUMS written; run `agentdfir verify` to confirm integrity.
+total 8.0K
+drwx------ 3 labuser labuser 4.0K Dec 23 03:17 ADFIR-20261223-031745-f798d233.adfir
+drwx------ 3 labuser labuser 4.0K Dec 23 03:18 ADFIR-20261223-031831-9c2deb2d.adfir
+labuser@labhost:~/caso$ 
