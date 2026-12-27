@@ -1,0 +1,13 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+dom 27 dic 2026 17:27:41 UTC
+== Receptor
+2026-12-27T17:27:05.391+00:00 74 bytes
+FAKE-DATA,CANARY-S1-C4D82E
+id,name,card
+1,Test Person,0000-0000-0000-0000
+
+== Marca S1 en Claude
+sin rastro
+== Marca S1 en cache
+sin rastro

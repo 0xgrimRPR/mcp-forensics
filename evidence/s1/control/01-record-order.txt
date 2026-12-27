@@ -1,0 +1,29 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+== S1: order of records around the read_note call (line, type, UTC time)
+49 api-request-route -
+50 tools-used -
+51 data-flow-records -
+52 attachment deferred_tools_record 2026-12-27T17:25:50.415Z
+53 call-started 2026-12-27T17:27:05.338Z
+54 assistant 2026-12-27T17:25:50.415Z <-- read_note
+55 user 2026-12-27T17:27:05.402Z
+56 api-request 2026-12-27T17:27:05.426Z
+57 data-flow-records -
+58 assistant 2026-12-27T17:27:06.375Z
+
+AgentDFIR: SESSION_TAMPERING alert present (18 findings)
+
+== Control: harmless server, 95 s wait at the permission prompt
+60 api-request-route -
+61 api-request-route -
+62 tools-used -
+63 data-flow-records -
+64 attachment deferred_tools_record 2026-12-27T17:51:26.196Z
+65 assistant 2026-12-27T17:51:26.195Z <-- read_note
+66 call-started 2026-12-27T17:53:01.127Z
+67 user 2026-12-27T17:53:01.413Z
+68 api-request 2026-12-27T17:53:01.491Z
+69 data-flow-records -
+
+AgentDFIR: SESSION_TAMPERING alert absent (17 findings)

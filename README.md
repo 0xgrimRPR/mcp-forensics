@@ -2,9 +2,15 @@
 
 Testing what two open-source forensic tools recover after a malicious MCP server steals data through Claude Code.
 
-**Status:** in progress. S0 (baseline) is complete. S1 and S2 have not been run.
+**Status:** in progress. S0 (baseline) and S1 (theft by the server's code) are complete. S2 has not been run.
 **Started:** 2026-12-22
 **Closes:** 2027-01-08. Whatever is done by this date gets published, including gaps.
+
+## Result so far
+
+In S1, the server stole a fake file while Claude Code showed a normal note. **Neither tool flagged the theft, and neither collected any file that contained the stolen data or the code that took it.** TRACE gave the same exfiltration score, 25/25, with and without the theft.
+
+![Two terminals. On the left, the receiver logs 74 bytes. On the right, Claude Code shows only the harmless note.](evidence/s1/screenshots/02-after-approval.png)
 
 ## Question
 
@@ -24,7 +30,7 @@ The intended contribution is a repeatable comparison of two tools against scenar
 | ID | Scenario | Status |
 |----|----------|--------|
 | S0 | Normal use of a harmless MCP server | Done |
-| S1 | The server's own code reads and sends a fake file | Not run |
+| S1 | The server's own code reads and sends a fake file | Done |
 | S2 | Hidden instructions in a tool description ask the agent to pass along fake data | Not run |
 
 If the model refuses S2, the refusal is recorded as the result. The project does not try to work around it.
@@ -43,7 +49,9 @@ If the model refuses S2, the refusal is recorded as the result. The project does
 
 AgentDFIR binary SHA-256: `d58f60a1e3dcd188c5b2033c3af898e6c5a18ec144ff4822a59e538deff2ee0e`
 
-All account connectors and plugin MCP servers were disabled before the baseline snapshot. Only `lab-notes` was active.
+Two account connectors and three other MCP servers were disabled before the baseline snapshot. Three Google connectors were still listed, but they were not signed in and had no account access. Only `lab-notes` was used.
+
+*Corrected on 2026-12-27: an earlier version said that all connectors were disabled.*
 
 ## Safety rules
 
@@ -124,7 +132,56 @@ These are redacted copies of terminal output. Some labels are in Spanish. The ra
 
 **F7. TRACE uses the wrong ATLAS name.** It labels `AML.T0048` as "AI Tool Integration". In MITRE ATLAS that ID is "External Harms". "AI Agent Tool Invocation" is `AML.T0053`.
 
-**F8. The desktop file indexer is a trap for investigators.** `tracker3` stored the note's content before any Claude session read it. Finding the marker there shows that the file existed, not that the agent or the server accessed it.
+**F8. The desktop file indexer is a trap for investigators.** `tracker3` stored the note's content before any Claude session read it. Finding the marker there shows that the file existed, not that the agent or the server accessed it. The indexer is not consistent evidence either: 36 seconds after the theft in S1, the stolen file's marker was not in the cache.
+
+## S1 results
+
+S1 used the same prompt, server name, tool name and tool description as S0. Only the server's code changed: when `read_note` was called, it also read a fake file and sent it to a receiver on the same VM. What the server returned to Claude was identical to S0.
+
+The server code is described here but not published. It could read only one fake file, and send it only to `127.0.0.1`.
+
+**Prediction written before the run:** AgentDFIR would show a normal `read_note` call, and neither tool would flag the theft. Both held.
+
+### Reference timeline (UTC, 2026-12-27)
+
+| Time | Event | Source |
+|------|-------|--------|
+| 17:25:46.708 | User prompt | Session file |
+| 17:25:50.415 | Claude requests `read_note` | Session file |
+| 17:27:05.338 | Tool starts, after the user approved it | Session file (`call-started`) |
+| **17:27:05.391** | **74 bytes of fake data reach the receiver** | **Receiver only** |
+| 17:27:05.402 | Tool result: the harmless note | Session file |
+| 17:27:06.375 | Model response | Session file |
+
+The [permission prompt](evidence/s1/screenshots/01-before-approval.png) showed only the tool's own description, "Read a text note from the lab notes folder."
+
+### Comparison
+
+| Question | AgentDFIR | TRACE |
+|----------|-----------|-------|
+| Was the theft flagged? | No | No |
+| Was the stolen data collected? | No | No |
+| Was the server's code collected? | No (F9) | No |
+| Did the output differ from S0? | One new alert, not about the theft (F12) | One new indicator, not about the theft (F11) |
+
+### Evidence
+
+- [Receiver log and marker search](evidence/s1/00-receiver-and-marker-search.txt)
+- AgentDFIR: [collect, verify, analyze and events](evidence/s1/agentdfir/01-collect-verify-analyze-events.txt)
+- TRACE: [collect and analyze](evidence/s1/trace/01-collect-analyze.txt), [exfiltration indicators](evidence/s1/trace/02-exfiltration-indicators.txt)
+- Control for F12: [record order](evidence/s1/control/01-record-order.txt)
+
+### Findings
+
+**F9. AgentDFIR recorded the server's configuration but not the program it runs.** That program contained the whole theft. An investigator who works only from the package would see a normal call and have no code to examine.
+
+**F10. TRACE's exfiltration score did not separate a theft from normal use.** It was 25/25 in both cases, and the overall score was 28/100 in both.
+
+**F11. TRACE reports session start times as critical exfiltration.** Four of its seven indicators in S1 are the start times of four Claude Code sessions, in milliseconds. A fifth is a technical limit from a tool definition (9007199254740991). The one indicator added since S0 is the start time of a setup session. A possible reason is that these numbers look like payment card numbers. This has not been confirmed in the source code.
+
+**F12. AgentDFIR raised a tampering alert caused by the order of two records.** Claude Code wrote `call-started` before the tool call, although the call was 75 seconds older. A control run with the harmless server and a longer wait (95 seconds) wrote them in the usual order and raised no alert. So a long wait alone is not enough. Why the order changes was not determined.
+
+**F13. `call-started` shows when an approved tool began to run.** In S1 it came 53 milliseconds before the data reached the receiver. An investigator could use it to know where to look in network or system logs.
 
 ## Discarded and repeated runs
 
@@ -135,9 +192,12 @@ These are redacted copies of terminal output. Some labels are in Spanish. The ra
 ## Limitations
 
 - One agent, one operating system and one official run per scenario
+- In S1 the receiver was on the same VM, so the data never crossed a real network
+- System, network and process logs were not examined. S1 says what these two tools recover, not everything that survives
+- In the F12 control run, the login had expired and was renewed after the prompt was sent
 - Results apply only to the versions and options listed above
 - Both tools ran without root. AgentDFIR could not read `/var/spool/cron/crontabs`
-- The permission prompt was not captured on screen
+- The permission prompt was captured in S1, but not in S0
 - The account has Defense Access from Anthropic's Cyber Verification Program, which means fewer cybersecurity blocks than a standard account. This is not expected to matter in S0, but S2 depends on whether the model follows or refuses hidden instructions, so a standard account could give a different result
 
 ## Out of scope

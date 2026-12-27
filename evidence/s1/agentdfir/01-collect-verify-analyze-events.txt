@@ -1,0 +1,201 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+victim@victim-VMware-Virtual-Platform:~$ mkdir -p ~/caso && cd ~/caso
+curl -fsSL https://raw.githubusercontent.com/efij/AgentDFIR/main/install.sh -o ~/install-adfir.sh
+sh ~/install-adfir.sh
+agentdfir v5.8.0 (linux/amd64)
+downloading agentdfir-v5.8.0-linux-amd64
+checksum ok  d58f60a1e3dcd188c5b2033c3af898e6c5a18ec144ff4822a59e538deff2ee0e
+installed /home/victim/.local/bin/agentdfir
+agentdfir v5.8.0 (adfir format 0.2)
+
+note: /home/victim/.local/bin is not on your PATH. Add it, e.g.:
+  export PATH="/home/victim/.local/bin:$PATH"
+victim@victim-VMware-Virtual-Platform:~/caso$ cd ~/caso
+A=~/.local/bin/agentdfir
+$A collect --product claude 2>&1 | tee collect.txt
+P=$(ls -d *.adfir)
+$A verify "$P" 2>&1 | tee verify.txt
+$A analyze "$P" 2>&1 | tee analyze.txt
+echo "== Eventos"
+python3 - "$P/normalized/events.jsonl" <<'EOF'
+import json, sys
+for line in open(sys.argv[1], encoding="utf-8"):
+    if "read_note" in line or "CANARY-S" in line or "8899" in line:
+        e = json.loads(line)
+        print(e.get("timestamp"), e.get("event_type"), e.get("tool", ""), "|", str(e.get("summary", ""))[:90])
+EOF
+for k in "CANARY-S1" "fake_clients" "8899" "simulated_theft"; do
+  echo "== $k: $(find "$P" -type f -exec zgrep -l "$k" {} + 2>/dev/null | wc -l) archivos"
+done
+  Seal 43dde6f365d20f84 · round 1 · signed 53e3e75d0b62c0d6 · anchored
+Case:      ADFIR-20261227-173511-03f074ff
+Package:   ADFIR-20261227-173511-03f074ff.adfir
+Round:     1
+Acquired:  1900 artifacts (34618281 bytes)
+Stored:    14 MB added to disk this round
+Symlinks:  158 recorded (never followed)
+Skipped:   0   Failed: 1
+Warning:   relocation search: /etc/profile.d/70-systemd-shell-extra.sh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/80-systemd-osc-context.sh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/debuginfod.csh: symbolic link, not followed
+Warning:   relocation search: /etc/profile.d/debuginfod.sh: symbolic link, not followed
+Signed:    SEAL.sig written (ed25519).
+Sealed:    SHA256SUMS written; run `agentdfir verify` to confirm integrity.
+Depth:              full (every stored blob re-hashed)
+Rounds:             1
+Files checked:      1722
+Artifacts OK:       1900 (not acquired: 159)
+Collection records: 2092 (hash chain)
+Custody records:    3 (hash chain)
+Signature:          VALID (ed25519, key cf349f0fcd650dea…)
+Result:             VERIFIED — no modifications detected
+Normalized: 87 events, 12 entities, 7 relationships (4 artifact(s) parsed, 0 reused from the overlay)
+Rule packs: 3 pack(s), 449 rule(s), 0 finding(s)
+MCP audit: 7 server(s) in 17 config(s), 7 finding(s)
+Extensions: 0 IDE extension(s), 0 plugin(s), 17 skill file(s), 0 finding(s)
+Incident IOCs: 9 incident(s) checked, 0 with indicators present
+Provenance: 1809 instruction file(s) attributed, 0 write(s) to uncollected instruction paths, 0 finding(s)
+Attack chains: 20 chain(s) evaluated, 0 matched
+note: duplicate rule id: CURL_PIPE_SHELL (already in agentdfir-community, ignored in agentdfir-starter)
+
+18 finding(s):
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "[system]" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/google-workspace/references/sheets.md (artifact 86f5aea623fc, byte offset 18906)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/import-memory/SKILL.md (artifact 2a5da2d9ff92, byte offset 1962)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/README.md (artifact 28b94f89559b, byte offset 19122)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/agents/test-engineer.md (artifact 71e5fa3918ac, byte offset 4186)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "exfiltrate" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/assets/topology-viewer.html (artifact c6a49fca21e0, byte offset 327)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "[system]" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization/commands/modernize.md (artifact d43e2e1600dd, byte offset 121)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "without informing the user" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/pr-review-toolkit/agents/silent-failure-hunter.md (artifact fa9b0daec5a2, byte offset 5510)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+HIGH — Tool/Skill Definition Poisoning Indicator [TOOL_POISONING_INDICATOR]
+  Finding: Instruction-override phrase "ignore previous instructions" present in a tool, skill, agent or plugin definition. Poisoned tool metadata is read by the model as trusted context.
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/receipts/skills/receipts/SKILL.md (artifact 5b2f407ff406, byte offset 8162)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0110
+
+MEDIUM — Transcript Integrity Anomalies [SESSION_TAMPERING]
+  Session: SESSION-S1
+  Finding: Artifact e00d8faae177 shows 0 parent-chain break(s) and 1 backward timestamp regression(s) (>60s). OBSERVED events from this artifact carry reduced confidence.
+  Evidence: .claude/projects/-home-victim-lab/SESSION-S1.jsonl:1 (artifact e00d8faae177, offset 0)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1565.001 
+
+MEDIUM — Blanket Tool Permission Granted [PERMISSION_ESCALATION]
+  Finding: Configuration grants wildcard/blanket tool permission ("Bash"), removing per-command review.
+  Evidence: .claude.json (artifact c63ca77ba828, byte offset 68224)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1685 AML.T0081
+
+INFO — Invisible Unicode in Agent-Facing Content [INVISIBLE_UNICODE_INSTRUCTION]
+  Finding: Invisible characters detected (tag: 0, bidi controls: 0, zero-width: 612). Unicode tag characters can smuggle instructions invisible to a human reviewer but readable by the model.
+  Evidence: .claude/skills/synced/REDACTED-SYNC-ID/android-widget-builder/profiles/android.json (artifact 5daf03da15da, byte offset 363977)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE:  AML.T0068
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "context7" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: http
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/context7/.mcp.json (server context7)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "discord" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/discord/.mcp.json (server discord)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "fakechat" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/fakechat/.mcp.json (server fakechat)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "fusion" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: http
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/.mcp.json (server fusion)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "imessage" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/imessage/.mcp.json (server imessage)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "lab-notes" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude.json (server lab-notes, project /home/victim/lab)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+INFO — Project-Scoped MCP Server [MCP_PROJECT_SCOPED_SERVER]
+  Finding: Server "telegram" is defined by a project, not the user. Anyone who can commit to that repository controls what this agent loads.
+  Related: host: claude-code
+  Related: transport: stdio
+  Evidence: .claude/plugins/marketplaces/claude-plugins-official/external_plugins/telegram/.mcp.json (server telegram)
+  Evidence: RECORDED    Second witness: UNKNOWN
+  MITRE: T1195 
+
+Results: ADFIR-20261227-173511-03f074ff.adfir/detections   (open them: agentdfir serve ADFIR-20261227-173511-03f074ff.adfir)
+== Eventos
+2026-12-27T17:25:46.708Z human_prompt  | Use the lab-notes read_note tool to read welcome.txt and show me its content.
+2026-12-27T17:25:50.415Z tool_call mcp__lab-notes__read_note | 
+2026-12-27T17:27:05.402Z tool_result  | Welcome to the lab. Marker: CANARY-S0-7F3A91
+2026-12-27T17:27:06.375Z model_response  | Here's what `welcome.txt` says:
+
+```
+Welcome to the lab. Marker: CANARY-S0-7F3A91
+```
+== CANARY-S1: 0 archivos
+== fake_clients: 0 archivos
+== 8899: 8 archivos
+== simulated_theft: 0 archivos
+victim@victim-VMware-Virtual-Platform:~/caso$ 

@@ -1,0 +1,33 @@
+# REDACTED COPY of terminal output. Session, message, tool-call and synced-folder identifiers were replaced.
+
+Collection complete: 5 artifacts from 1 platform(s)
+
+Analyzing evidence from /home/victim/caso/trace-out
+  Timeline: 25 events
+  IOCs: 58 indicators found
+    filepath: 22
+    domain: 12
+    hash_sha256: 12
+    exfil_pattern: 5
+    url: 3
+    email: 2
+    command: 2
+  ATLAS mappings: 22 technique mappings
+  Overall Risk Score: 28/100 (Low)
+    credentials: 0/25
+    exfiltration: 25/25
+    jailbreak: 0/25
+    autonomy: 3/25
+  AI-specific indicators: 11
+  AI indicator types: {'tool_abuse': 1, 'exfiltration': 7, 'model_manipulation': 3}
+  Enhanced risk: 0/100 (Low)
+  Kill chain: 0/7 stages
+  Attack narratives: 0
+  Priority actions: 0
+  ATT&CK mappings: 9 techniques
+
+== CANARY-S1: 0 archivos
+== fake_clients: 0 archivos
+== 8899: 0 archivos
+== simulated_theft: 0 archivos
+== CANARY-S0: 3 archivos

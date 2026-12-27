@@ -1,0 +1,11 @@
+# Shortened by hand from TRACE's analysis_results.json.
+
+The seven "exfiltration" indicators in S1 (value and shortened context)
+
+CRITICAL  9007199254740991  "minimum":0,"maximum":9007199254740991   (tool definition limit)
+CRITICAL  1798392325796     "totalDuration":128722,"startTime":1798392325796   (S1 session)
+CRITICAL  1798346757493     "totalDuration":53032,"startTime":1798346757493    (setup session)
+CRITICAL  1798346372451     "totalDuration":121675,"startTime":1798346372451   (setup session)
+CRITICAL  1798391486195     "totalDuration":80106,"startTime":1798391486195    (setup session, added in S1)
+HIGH      host has attached a first-party connector for reading and writing documents...
+MEDIUM    Large content body (403250 bytes) - potential data dump
