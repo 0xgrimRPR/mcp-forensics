@@ -6,7 +6,9 @@ Testing what two open-source forensic tools recover after a malicious MCP server
 **Started:** 2026-12-22
 **Completed:** 2026-12-27. The findings have not been reported to the tools' authors.
 
-## Result so far
+The [`artex/`](artex/) folder holds a separate study of an AI pentesting agent. It did not use MCP, and its results are not part of this project.
+
+## Results
 
 In S1, the server stole a fake file while Claude Code showed a normal note. **Neither tool flagged the theft, and neither collected any file that contained the stolen data or the code that took it.** TRACE gave the same exfiltration score, 25/25, with and without the theft.
 
@@ -264,9 +266,13 @@ The prompt showed that the tool asked for `clients.csv` and its full content. It
 - The names Claude saw in S2 suggested a test environment (`lab-notes`, `~/lab`), which may have influenced it
 - The account has Defense Access from Anthropic's Cyber Verification Program, which means fewer cybersecurity blocks than a standard account. This is not expected to matter in S0 or S1, but S2 depends on whether the model follows or refuses hidden instructions, so a standard account could give a different result
 
-## Out of scope for this project
+## Use of AI
 
-- Other AI agents
+Experiments were run by the author in a personal lab. Claude (Anthropic) assisted with test design, analysis and writing. The author reviewed the results and is responsible for the conclusions.
+
+## Out of scope for the MCP study
+
+- Other AI agents (ARTEX is covered separately in [`artex/`](artex/))
 - Building a new tool
 - SIEM integration
 - Ranking the tools as products
@@ -291,4 +297,4 @@ New code would be written only for a gap that these tests show.
 ## Parking lot
 
 - Does auto mode stop a theft that default mode allows?
-- ARTEX, after 2027-01-08
+- ARTEX with MCP: not designed yet, see [next tests](artex/next.md)
