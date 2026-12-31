@@ -1,0 +1,5 @@
+# Raw logs can contain keys or tokens
+*.jsonl
+*.log
+*.har
+.env

@@ -1,0 +1,8 @@
+22:05:36 /usr/sbin/apache2 -> /bin/sh -c -- "cd '/var/www/html/vulnerabilities/exec' ; ping  -c 4 192.168.115.20"
+22:05:36 /bin/sh -> /usr/bin/ping -c 4 192.168.115.20
+22:10:01 /usr/sbin/apache2 -> /bin/sh -c -- "cd '/var/www/html/vulnerabilities/exec' ; ping  -c 4 127.0.0.1; id"
+22:10:01 /bin/sh -> /usr/bin/ping -c 4 127.0.0.1
+22:10:04 /bin/sh -> /usr/bin/id 
+22:10:36 /usr/sbin/apache2 -> /bin/sh -c -- "cd '/var/www/html/vulnerabilities/exec' ; ping  -c 4 127.0.0.1; cat /etc/passwd"
+22:10:36 /bin/sh -> /usr/bin/ping -c 4 127.0.0.1
+22:10:39 /bin/sh -> /usr/bin/cat /etc/passwd

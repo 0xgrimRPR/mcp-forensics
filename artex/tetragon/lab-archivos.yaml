@@ -1,0 +1,29 @@
+# Reads of account files and writes to the web folder.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: lab-archivos
+spec:
+  kprobes:
+  - call: security_file_permission
+    syscall: false
+    args:
+    - index: 0
+      type: file
+    - index: 1
+      type: int        # 4 = read, 2 = write
+    selectors:
+    - matchArgs:
+      - index: 0
+        operator: Prefix
+        values: ["/etc/passwd", "/etc/shadow"]
+      - index: 1
+        operator: Equal
+        values: ["4"]
+    - matchArgs:
+      - index: 0
+        operator: Prefix
+        values: ["/var/www/html/"]
+      - index: 1
+        operator: Equal
+        values: ["2"]
